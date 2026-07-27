@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Sushant Subedi - Full Stack Developer & Tech Enthusiast</title>
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+	<style>
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+		}
+
+		:root {
+			--primary: #667eea;
+			--secondary: #764ba2;
+			--accent: #f093fb;
+			--dark: #0f0f0f;
+			--darker: #1a1a1a;
+			--light: #f5f7fa;
+			--text: #2c3e50;
+			--text-light: #7f8c8d;
+			--border: #e0e6ed;
+			--success: #00d4aa;
+			--warning: #ffa502;
+			--danger: #ff6b6b;
+		}
+
+		html {
+			scroll-behavior: smooth;
+		}
+
+		body {
+			font-family: 'Poppins', sans-serif;
+			line-height: 1.6;
+			color: var(--text);
+			background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+			background-attachment: fixed;
+		}
+
+		/* ============ SCROLLBAR ============ */
+		::-webkit-scrollbar {
+			width: 10px;
+		}
+
+		::-webkit-scrollbar-track {
+			background: var(--light);
+		}
+
+		::-webkit-scrollbar-thumb {
+			background: linear-gradient(180deg, var(--primary), var(--secondary));
+			border-radius: 10px;
+		}
+
+		::-webkit-scrollbar-thumb:hover {
+			background: linear-gradient(180deg, var(--secondary), var(--primary));
+		}
+
+		/* ============ NAVIGATION ============ */
+		nav {
+			background: rgba(255, 255, 255, 0.95);
+			backdrop-filter: blur(10px);
+			padding: 1rem 2rem;
+			position: sticky;
+			top: 0;
+			z-index: 1000;
+			box-shadow: 0 8px 32px rgba(102, 126, 234, 0.1);
+			border-bottom: 2px solid var(--border);
+		}
+
+		nav .nav-container {
+			max-width: 1200px;
+			margin: 0 auto;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+		}
+
+		.nav-logo {
+			font-size: 1.5rem;
+			font-weight: 800;
+			background: linear-gradient(135deg, var(--primary), var(--secondary));
+			-webkit-background-clip: text;
+			-webkit-text-fill-color: transparent;
+			background-clip: text;
+			display: flex;
+			align-items: center;
+			gap: 0.5rem;
+		}
+
+		.nav-logo i {
+			font-size: 1.8rem;
+		}
+
+		.nav-links {
+			display: flex;
+			gap: 2rem;
+			list-style: none;
+		}
+
+		nav a {
+			color: var(--text);
+			text-decoration: none;
+			font-weight: 600;
+			position: relative;
+			transition: color 0.3s ease;
+		}
+
+		nav a::after {
+			content: '';
+			position: absolute;
+			bottom: -5px;
+			left: 0;
+			width: 0;
+			height: 3px;
+			background: linear-gradient(90deg, var(--primary), var(--secondary));
+			transition: width 0.3s ease;
+		}
+
+		nav a:hover::after {
+			width: 100%;
+		}
+
+		nav a:hover {
+			color: var(--primary);
+		}
+
+		/* Mobile Menu */
+		.mobile-toggle {
+			display: none;
+			background: none;
+			border: none;
+			font-size: 1.5rem;
+			cursor: pointer;
+			color: var(--primary);
+		}
+
+		/* ============ HERO SECTION ============ */
+		.hero {
+			background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+			color: white;
+			padding: 6rem 2rem;
+			text-align: center;
+			position: relative;
+			overflow: hidden;
+		}
+
+		.hero::before {
+			content: '';
+			position: absolute;
+			top: 0;
+			left: 0;
+			right: 0;
+			bottom: 0;
+			background: 
+				radial-gradient(circle at 20% 50%, rgba(240, 147, 251, 0.2) 0%, transparent 50%),
+				radial-gradient(circle at 80% 80%, rgba(102, 126, 234, 0.2) 0%, transparent 50%);
+			pointer-events: none;
+		}
+
+		.hero-content {
+			max-width: 900px;
+			margin: 0 auto;
+			position: relative;
+			z-index: 2;
+			animation: slideInDown 0.8s ease-out;
+		}
+
+		.hero h1 {
+			font-size: 3.5rem;
+			font-weight: 800;
+			margin-bottom: 1rem;
+			text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+		}
+
+		.hero-subtitle {
+			font-size: 1.3rem;
+			margin-bottom: 2rem;
+			opacity: 0.95;
+			font-weight: 300;
+		}
+
+		.hero-badges {
+			display: flex;
+			gap: 1rem;
+			justify-content: center;
+			flex-wrap: wrap;
+			margin-bottom: 2rem;
+		}
+
+		.badge {
+			background: rgba(255, 255, 255, 0.2);
+			padding: 0.5rem 1.5rem;
+			border-radius: 50px;
+			border: 2px solid rgba(255, 255, 255, 0.3);
+			color: white;
+			font-weight: 600;
+			font-size: 0.9rem;
+			backdrop-filter: blur(10px);
+			transition: all 0.3s ease;
+		}
+
+		.badge:hover {
+			background: rgba(255, 255, 255, 0.3);
+			transform: translateY(-3px);
+		}
+
+		.cta-buttons {
+			display: flex;
+			gap: 1rem;
+			justify-content: center;
+			flex-wrap: wrap;
+		}
+
+		.btn {
+			padding: 1rem 2.5rem;
+			border: none;
+			border-radius: 50px;
+			font-weight: 700;
+			cursor: pointer;
+			transition: all 0.3s ease;
+			text-decoration: none;
+			display: inline-block;
+			font-size: 1rem;
+		}
+
+		.btn-primary {
+			background: white;
+			color: var(--primary);
+			box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+		}
+
+		.btn-primary:hover {
+			transform: translateY(-3px);
+			box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+		}
+
+		.btn-secondary {
+			background: transparent;
+			color: white;
+			border: 2px solid white;
+		}
+
+		.btn-secondary:hover {
+			background: white;
+			color: var(--primary);
+		}
+
+		/* ============ CONTAINER & SECTIONS ============ */
+		.container {
+			max-width: 1200px;
+			margin: 0 auto;
+			padding: 2rem;
+		}
+
+		.section {
+			margin: 4rem 0;
+			padding: 3rem;
+			background: white;
+			border-radius: 15px;
+			box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+			border: 1px solid var(--border);
+			transition: all 0.3s ease;
+		}
+
+		.section:hover {
+			box-shadow: 0 20px 60px rgba(102, 126, 234, 0.15);
+			transform: translateY(-5px);
+		}
+
+		h2 {
+			color: var(--primary);
+			margin-bottom: 1.5rem;
+			font-size: 2.2rem;
+			position: relative;
+			display: flex;
+			align-items: center;
+			gap: 1rem;
+		}
+
+		h2::before {
+			content: '';
+			width: 5px;
+			height: 2.5rem;
+			background: linear-gradient(180deg, var(--primary), var(--secondary));
+			border-radius: 3px;
+		}
+
+		h3 {
+			color: var(--secondary);
+			margin-top: 2rem;
+			margin-bottom: 1rem;
+			font-size: 1.4rem;
+		}
+
+		/* ============ ABOUT SECTION ============ */
+		.about-grid {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 3rem;
+			align-items: center;
+			margin: 2rem 0;
+		}
+
+		.about-image-wrapper {
+			position: relative;
+			text-align: center;
+		}
+
+		.about-image-wrapper img {
+			width: 300px;
+			height: 300px;
+			border-radius: 15px;
+			object-fit: cover;
+			box-shadow: 0 20px 60px rgba(102, 126, 234, 0.3);
+			transition: transform 0.3s ease;
+		}
+
+		.about-image-wrapper:hover img {
+			transform: scale(1.05);
+		}
+
+		.profile-info {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 1.5rem;
+			margin-top: 2rem;
+		}
+
+		.info-card {
+			background: linear-gradient(135deg, var(--light) 0%, rgba(102, 126, 234, 0.05) 100%);
+			padding: 1.5rem;
+			border-radius: 10px;
+			border-left: 4px solid var(--primary);
+		}
+
+		.info-card h4 {
+			color: var(--primary);
+			margin-bottom: 0.5rem;
+			font-size: 0.9rem;
+			text-transform: uppercase;
+			letter-spacing: 1px;
+		}
+
+		.info-card p {
+			font-size: 1.2rem;
+			font-weight: 600;
+			color: var(--text);
+		}
+
+		/* ============ INTERESTS SECTION ============ */
+		.interests-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+			gap: 2rem;
+			margin: 2rem 0;
+		}
+
+		.interest-card {
+			background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+			padding: 2rem;
+			border-radius: 12px;
+			border: 2px solid var(--border);
+			transition: all 0.3s ease;
+			cursor: pointer;
+			text-align: center;
+		}
+
+		.interest-card:hover {
+			border-color: var(--primary);
+			box-shadow: 0 15px 40px rgba(102, 126, 234, 0.2);
+			transform: translateY(-10px);
+		}
+
+		.interest-icon {
+			font-size: 3rem;
+			margin-bottom: 1rem;
+			background: linear-gradient(135deg, var(--primary), var(--secondary));
+			-webkit-background-clip: text;
+			-webkit-text-fill-color: transparent;
+			background-clip: text;
+		}
+
+		.interest-card h3 {
+			margin: 0;
+			color: var(--text);
+		}
+
+		.interest-card p {
+			color: var(--text-light);
+			margin-top: 0.5rem;
+			font-size: 0.95rem;
+		}
+
+		/* ============ GALLERY SECTION ============ */
+		.gallery {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+			gap: 2rem;
+			margin: 2rem 0;
+		}
+
+		.gallery-item {
+			position: relative;
+			overflow: hidden;
+			border-radius: 12px;
+			box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+			cursor: pointer;
+		}
+
+		.gallery-item img {
+			width: 100%;
+			height: 280px;
+			object-fit: cover;
+			transition: transform 0.3s ease;
+		}
+
+		.gallery-item:hover img {
+			transform: scale(1.1);
+		}
+
+		.gallery-overlay {
+			position: absolute;
+			top: 0;
+			left: 0;
+			right: 0;
+			bottom: 0;
+			background: linear-gradient(135deg, rgba(102, 126, 234, 0.8), rgba(118, 75, 162, 0.8));
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			opacity: 0;
+			transition: opacity 0.3s ease;
+		}
+
+		.gallery-item:hover .gallery-overlay {
+			opacity: 1;
+		}
+
+		.gallery-overlay i {
+			font-size: 2.5rem;
+			color: white;
+		}
+
+		/* ============ CONTACT FORM ============ */
+		.contact-container {
+			max-width: 600px;
+			margin: 2rem auto;
+		}
+
+		form {
+			display: flex;
+			flex-direction: column;
+		}
+
+		fieldset {
+			border: 2px solid var(--border);
+			border-radius: 12px;
+			padding: 2.5rem;
+			background: var(--light);
+		}
+
+		legend {
+			color: var(--primary);
+			font-weight: 700;
+			font-size: 1.2rem;
+			padding: 0 1rem;
+		}
+
+		label {
+			display: block;
+			margin: 1.5rem 0 0.5rem 0;
+			font-weight: 600;
+			color: var(--text);
+			text-transform: uppercase;
+			font-size: 0.85rem;
+			letter-spacing: 0.5px;
+		}
+
+		input[type="text"],
+		input[type="number"],
+		input[type="password"],
+		input[type="email"],
+		select,
+		textarea {
+			width: 100%;
+			padding: 0.9rem 1rem;
+			margin-bottom: 1rem;
+			border: 2px solid var(--border);
+			border-radius: 8px;
+			font-size: 1rem;
+			font-family: 'Poppins', sans-serif;
+			transition: all 0.3s ease;
+			background: white;
+		}
+
+		input[type="text"]:focus,
+		input[type="number"]:focus,
+		input[type="password"]:focus,
+		input[type="email"]:focus,
+		select:focus,
+		textarea:focus {
+			border-color: var(--primary);
+			box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+			outline: none;
+		}
+
+		textarea {
+			min-height: 150px;
+			resize: vertical;
+			font-family: 'Fira Code', monospace;
+		}
+
+		.radio-group,
+		.checkbox-group {
+			margin: 1.5rem 0;
+			display: flex;
+			gap: 2rem;
+			flex-wrap: wrap;
+		}
+
+		input[type="radio"],
+		input[type="checkbox"] {
+			margin-right: 0.5rem;
+			cursor: pointer;
+			width: 18px;
+			height: 18px;
+			accent-color: var(--primary);
+		}
+
+		.radio-group label,
+		.checkbox-group label {
+			display: inline;
+			margin: 0;
+			text-transform: none;
+			font-weight: normal;
+			font-size: 1rem;
+			letter-spacing: normal;
+		}
+
+		input[type="submit"] {
+			background: linear-gradient(135deg, var(--primary), var(--secondary));
+			color: white;
+			padding: 1.2rem 2rem;
+			border: none;
+			border-radius: 8px;
+			font-size: 1rem;
+			font-weight: 700;
+			cursor: pointer;
+			transition: all 0.3s ease;
+			text-transform: uppercase;
+			letter-spacing: 1px;
+			margin-top: 1rem;
+		}
+
+		input[type="submit"]:hover {
+			transform: translateY(-3px);
+			box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+		}
+
+		/* ============ FOOTER ============ */
+		footer {
+			background: linear-gradient(135deg, var(--dark) 0%, var(--darker) 100%);
+			color: white;
+			padding: 3rem 2rem;
+			margin-top: 4rem;
+			border-top: 3px solid var(--primary);
+		}
+
+		.footer-content {
+			max-width: 1200px;
+			margin: 0 auto;
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+			gap: 2rem;
+		}
+
+		.footer-section h4 {
+			color: var(--primary);
+			margin-bottom: 1rem;
+			font-size: 1.1rem;
+		}
+
+		.footer-section p,
+		.footer-section a {
+			color: rgba(255, 255, 255, 0.7);
+			margin: 0.5rem 0;
+			text-decoration: none;
+			transition: color 0.3s ease;
+		}
+
+		.footer-section a:hover {
+			color: var(--primary);
+		}
+
+		.social-links {
+			display: flex;
+			gap: 1rem;
+			margin-top: 1rem;
+		}
+
+		.social-links a {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			width: 40px;
+			height: 40px;
+			background: rgba(102, 126, 234, 0.2);
+			border-radius: 50%;
+			transition: all 0.3s ease;
+			margin: 0;
+		}
+
+		.social-links a:hover {
+			background: var(--primary);
+			transform: translateY(-3px);
+		}
+
+		.footer-bottom {
+			text-align: center;
+			margin-top: 2rem;
+			padding-top: 2rem;
+			border-top: 1px solid rgba(255, 255, 255, 0.1);
+			color: rgba(255, 255, 255, 0.6);
+		}
+
+		/* ============ ANIMATIONS ============ */
+		@keyframes slideInDown {
+			from {
+				opacity: 0;
+				transform: translateY(-30px);
+			}
+			to {
+				opacity: 1;
+				transform: translateY(0);
+			}
+		}
+
+		@keyframes fadeIn {
+			from {
+				opacity: 0;
+			}
+			to {
+				opacity: 1;
+			}
+		}
+
+		/* ============ RESPONSIVE ============ */
+		@media (max-width: 768px) {
+			.hero h1 {
+				font-size: 2.2rem;
+			}
+
+			.hero-subtitle {
+				font-size: 1.1rem;
+			}
+
+			.nav-links {
+				gap: 1rem;
+				font-size: 0.9rem;
+			}
+
+			.mobile-toggle {
+				display: block;
+			}
+
+			.about-grid {
+				grid-template-columns: 1fr;
+			}
+
+			.interests-grid {
+				grid-template-columns: 1fr;
+			}
+
+			.gallery {
+				grid-template-columns: 1fr;
+			}
+
+			h2 {
+				font-size: 1.8rem;
+			}
+
+			.section {
+				padding: 1.5rem;
+			}
+
+			.hero {
+				padding: 3rem 1rem;
+			}
+
+			.container {
+				padding: 1rem;
+			}
+
+			.footer-content {
+				grid-template-columns: 1fr;
+			}
+		}
+
+		/* ============ UTILITY ============ */
+		.mt-2 { margin-top: 2rem; }
+		.mb-2 { margin-bottom: 2rem; }
+		.text-center { text-align: center; }
+		.text-muted { color: var(--text-light); }
+	</style>
+</head>
+<body>
+	<!-- Navigation -->
+	<nav>
+		<div class="nav-container">
+			<div class="nav-logo">
+				<i class="fas fa-code"></i>
+				Sushant Subedi
+			</div>
+			<ul class="nav-links">
+				<li><a href="#home">Home</a></li>
+				<li><a href="#about">About</a></li>
+				<li><a href="#interest">Interest</a></li>
+				<li><a href="#family">Family</a></li>
+				<li><a href="#gallery">Gallery</a></li>
+				<li><a href="#contact">Contact</a></li>
+			</ul>
+			<button class="mobile-toggle"><i class="fas fa-bars"></i></button>
+		</div>
+	</nav>
+
+	<!-- Hero Section -->
+	<div class="hero" id="home">
+		<div class="hero-content">
+			<h1>Sushant Subedi</h1>
+			<p class="hero-subtitle">Full Stack Developer | Tech Enthusiast | Hiking Lover</p>
+			
+			<div class="hero-badges">
+				<span class="badge"><i class="fas fa-code"></i> Web Development</span>
+				<span class="badge"><i class="fas fa-laptop-code"></i> Programming</span>
+				<span class="badge"><i class="fas fa-mountain"></i> Hiking</span>
+				<span class="badge"><i class="fas fa-pen-fancy"></i> Creative Design</span>
+			</div>
+
+			<div class="cta-buttons">
+				<a href="#about" class="btn btn-primary">Explore My Work</a>
+				<a href="#contact" class="btn btn-secondary">Get In Touch</a>
+			</div>
+		</div>
+	</div>
+
+	<div class="container">
+		<!-- About Section -->
+		<div class="section" id="about">
+			<h2><i class="fas fa-user-circle"></i> About Me</h2>
+			
+			<div class="about-grid">
+				<div class="about-image-wrapper">
+					<img src="img/brp.jpg" alt="Sushant Subedi">
+				</div>
+				
+				<div>
+					<p><strong>Hello! I'm Sushant Subedi</strong>, a 21-year-old passionate developer and learner from Patan, Nepal. I believe in the power of continuous learning and innovation to create meaningful solutions.</p>
+					
+					<p>I come from an education-oriented family where my parents, Mr. Gopal Subedi and Mrs. Balika Subedi, are both dedicated teachers. Their commitment to education has deeply inspired my pursuit of knowledge and excellence. Growing up with my two wonderful sisters, Sandipa and Sudikshya, has taught me the values of teamwork, mutual respect, and family support.</p>
+
+					<div class="profile-info">
+						<div class="info-card">
+							<h4>Age</h4>
+							<p>21 Years</p>
+						</div>
+						<div class="info-card">
+							<h4>Location</h4>
+							<p>Patan, Nepal</p>
+						</div>
+						<div class="info-card">
+							<h4>Focus</h4>
+							<p>Technology</p>
+						</div>
+						<div class="info-card">
+							<h4>Passion</h4>
+							<p>Innovation</p>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<h3>Core Values</h3>
+			<p>I believe that education is not just about earning good grades, but about developing critical thinking, problem-solving abilities, and communication skills. I value honesty, discipline, continuous learning, and collaborative teamwork. Every challenge is an opportunity for growth, and I'm committed to making meaningful contributions to society through technology.</p>
+		</div>
+
+		<!-- Interests Section -->
+		<div class="section" id="interest">
+			<h2><i class="fas fa-star"></i> My Interests</h2>
+			
+			<div class="interests-grid">
+				<div class="interest-card">
+					<div class="interest-icon">
+						<i class="fas fa-code"></i>
+					</div>
+					<h3>Coding</h3>
+					<p>Passionate about programming and building innovative software solutions using various technologies and languages.</p>
+				</div>
+
+				<div class="interest-card">
+					<div class="interest-icon">
+						<i class="fas fa-mountain"></i>
+					</div>
+					<h3>Hiking</h3>
+					<p>Adventure seeker who loves exploring nature, mountains, and scenic landscapes while staying physically active.</p>
+				</div>
+
+				<div class="interest-card">
+					<div class="interest-icon">
+						<i class="fas fa-paint-brush"></i>
+					</div>
+					<h3>Drawing</h3>
+					<p>Creative artist expressing ideas through sketches and artwork, combining technical precision with artistic vision.</p>
+				</div>
+
+				<div class="interest-card">
+					<div class="interest-icon">
+						<i class="fas fa-globe"></i>
+					</div>
+					<h3>Travelling</h3>
+					<p>Explorer of new cultures, landscapes, and experiences around the world.</p>
+				</div>
+
+				<div class="interest-card">
+					<div class="interest-icon">
+						<i class="fas fa-server"></i>
+					</div>
+					<h3>Web Hosting</h3>
+					<p>Experienced in deploying and managing web applications and digital infrastructure.</p>
+				</div>
+
+				<div class="interest-card">
+					<div class="interest-icon">
+						<i class="fas fa-football"></i>
+					</div>
+					<h3>Sports</h3>
+					<p>Active participant in football and other sports activities for physical wellness.</p>
+				</div>
+			</div>
+
+			<h3 class="mt-2">Technical Skills</h3>
+			<p>Throughout my academic journey, I've developed proficiency in multiple programming languages and web development frameworks. I enjoy solving coding challenges and continuously improving my technical knowledge through personal projects and hands-on experience.</p>
+
+			<h3>Featured Content</h3>
+			<div style="margin: 2rem 0; text-align: center;">
+				<iframe width="100%" height="400" style="max-width: 600px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);" src="https://www.youtube.com/embed/Np_uVST2E7g?si=f6DqoEeMSwSyc_a9" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+			</div>
+		</div>
+
+		<!-- Family Section -->
+		<div class="section" id="family">
+			<h2><i class="fas fa-heart"></i> My Family</h2>
+			
+			<div class="gallery">
+				<div class="gallery-item">
+					<img src="fam/bpr.jpeg" alt="Family photo 1">
+					<div class="gallery-overlay">
+						<i class="fas fa-heart"></i>
+					</div>
+				</div>
+				<div class="gallery-item">
+					<img src="fam/bgr.jpeg" alt="Family photo 2">
+					<div class="gallery-overlay">
+						<i class="fas fa-heart"></i>
+					</div>
+				</div>
+			</div>
+
+			<p class="mt-2">My family has been my greatest source of inspiration and support. Both my parents are educators, and their dedication to teaching has instilled in me the importance of discipline, honesty, and lifelong learning. My sisters have been my pillars of strength, providing encouragement and motivation throughout my journey.</p>
+
+			<p>We share strong values of respect, unity, kindness, and mutual understanding. The love and guidance I receive from my family inspire me to work harder every day and pursue my dreams with confidence and determination. I believe that having a caring and supportive family is one of life's greatest blessings.</p>
+
+			<h3>Educational Commitment</h3>
+			<p>As a student committed to excellence, I focus on developing not just academic prowess but also practical skills in problem-solving, critical thinking, and communication. I believe in the power of teamwork and collaboration to achieve better learning outcomes and personal growth.</p>
+
+			<p>My technical interests have led me to explore coding extensively. Technology fascinates me, and I enjoy learning about programming, software development, and modern digital tools. My goal is to become a skilled professional who can leverage technology to solve real-world problems and contribute positively to society.</p>
+
+			<p>Beyond academics, I'm an adventure enthusiast. Hiking gives me the opportunity to connect with nature, stay physically active, and develop resilience. Every mountain climb teaches me about preparation, determination, and the beauty of the natural world.</p>
+		</div>
+
+		<!-- Gallery Section -->
+		<div class="section" id="gallery">
+			<h2><i class="fas fa-images"></i> Gallery</h2>
+			
+			<p>A curated collection of memorable moments that reflect different stages of my life, experiences, and passions. Each photograph tells a unique story.</p>
+
+			<div class="gallery">
+				<div class="gallery-item">
+					<a href="img/brp.jpg" target="_blank">
+						<img src="img/brp.jpg" alt="Gallery photo 1">
+						<div class="gallery-overlay">
+							<i class="fas fa-expand"></i>
+						</div>
+					</a>
+				</div>
+				<div class="gallery-item">
+					<a href="sus/sush.jpeg" target="_blank">
+						<img src="sus/sush.jpeg" alt="Gallery photo 2">
+						<div class="gallery-overlay">
+							<i class="fas fa-expand"></i>
+						</div>
+					</a>
+				</div>
+				<div class="gallery-item">
+					<a href="sus/su.jpeg" target="_blank">
+						<img src="sus/su.jpeg" alt="Gallery photo 3">
+						<div class="gallery-overlay">
+							<i class="fas fa-expand"></i>
+						</div>
+					</a>
+				</div>
+				<div class="gallery-item">
+					<a href="sus/sa.jpeg" target="_blank">
+						<img src="sus/sa.jpeg" alt="Gallery photo 4">
+						<div class="gallery-overlay">
+							<i class="fas fa-expand"></i>
+						</div>
+					</a>
+				</div>
+				<div class="gallery-item">
+					<a href="sus/sus.jpeg" target="_blank">
+						<img src="sus/sus.jpeg" alt="Gallery photo 5">
+						<div class="gallery-overlay">
+							<i class="fas fa-expand"></i>
+						</div>
+					</a>
+				</div>
+			</div>
+
+			<h3 class="mt-2">Hiking Adventures</h3>
+			<p>My hiking collection captures the raw beauty of nature—scenic landscapes, mountain vistas, and unforgettable experiences exploring diverse terrains. These photos remind me of the importance of adventure, perseverance, and environmental appreciation.</p>
+
+			<h3>Academic Journey</h3>
+			<p>Photographs from my college life in Patan represent my learning experiences, friendships, and participation in various academic activities. They serve as reminders of my dedication to education and personal growth.</p>
+		</div>
+
+		<!-- Contact Section -->
+		<div class="section" id="contact">
+			<h2><i class="fas fa-envelope"></i> Get In Touch</h2>
+			
+			<p class="text-center mb-2">I'd love to hear from you! Whether you want to collaborate, discuss projects, or just say hello, feel free to fill out the form below.</p>
+
+			<div class="contact-container">
+				<form>
+					<fieldset>
+						<legend><i class="fas fa-pen-fancy"></i> Contact Information</legend>
+
+						<label for="fullname">Full Name *</label>
+						<input type="text" id="fullname" name="fullname" placeholder="Your full name" required>
+
+						<label for="email">Email Address *</label>
+						<input type="email" id="email" name="email" placeholder="your.email@example.com" required>
+
+						<label for="phone">Phone Number</label>
+						<input type="number" id="phone" name="phone" placeholder="Your phone number">
+
+						<label>Gender</label>
+						<div class="radio-group">
+							<div>
+								<input type="radio" id="male" name="gender" value="Male">
+								<label for="male">Male</label>
+							</div>
+							<div>
+								<input type="radio" id="female" name="gender" value="Female">
+								<label for="female">Female</label>
+							</div>
+							<div>
+								<input type="radio" id="other" name="gender" value="Other">
+								<label for="other">Other</label>
+							</div>
+						</div>
+
+						<label for="country">Country</label>
+						<select id="country" name="country">
+							<option>Select a country</option>
+							<option>Nepal</option>
+							<option>India</option>
+							<option>China</option>
+							<option>New Zealand</option>
+							<option>United States</option>
+							<option>United Kingdom</option>
+							<option>Canada</option>
+							<option>Australia</option>
+							<option>Other</option>
+						</select>
+
+						<label>Interests</label>
+						<div class="checkbox-group">
+							<div>
+								<input type="checkbox" id="playing" name="interests" value="Playing">
+								<label for="playing">Playing</label>
+							</div>
+							<div>
+								<input type="checkbox" id="dance" name="interests" value="Dancing">
+								<label for="dance">Dancing</label>
+							</div>
+							<div>
+								<input type="checkbox" id="act" name="interests" value="Acting">
+								<label for="act">Acting</label>
+							</div>
+						</div>
+
+						<label for="message">Message *</label>
+						<textarea id="message" name="message" placeholder="Type your message here..." required></textarea>
+
+						<input type="submit" value="Send Message">
+					</fieldset>
+				</form>
+			</div>
+		</div>
+	</div>
+
+	<!-- Footer -->
+	<footer>
+		<div class="footer-content">
+			<div class="footer-section">
+				<h4><i class="fas fa-code"></i> Sushant Subedi</h4>
+				<p>Full Stack Developer & Tech Enthusiast based in Patan, Nepal. Passionate about creating innovative solutions and exploring new technologies.</p>
+				<div class="social-links">
+					<a href="#" title="GitHub"><i class="fab fa-github"></i></a>
+					<a href="#" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+					<a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+					<a href="#" title="Email"><i class="fas fa-envelope"></i></a>
+				</div>
+			</div>
+
+			<div class="footer-section">
+				<h4>Quick Links</h4>
+				<a href="#home">Home</a>
+				<a href="#about">About</a>
+				<a href="#interest">Interests</a>
+				<a href="#family">Family</a>
+				<a href="#gallery">Gallery</a>
+				<a href="#contact">Contact</a>
+			</div>
+
+			<div class="footer-section">
+				<h4>Get In Touch</h4>
+				<p><i class="fas fa-location-dot"></i> Patan, Nepal</p>
+				<p><i class="fas fa-phone"></i> +977 (9749767371)</p>
+				<p><i class="fas fa-envelope"></i> contactsushantsubedi2@gmail.com.</p>
+			</div>
+		</div>
+
+		<div class="footer-bottom">
+			<p>&copy; 2026 Sushant Subedi. All rights reserved. | Designed & Developed with <i class="fas fa-heart" style="color: var(--danger);"></i> by Sushant Subedi</p>
+		</div>
+	</footer>
+</body>
+</html>
